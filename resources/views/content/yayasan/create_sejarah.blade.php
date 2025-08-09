@@ -1,0 +1,72 @@
+@extends('admin.layout')
+
+@section('title', 'Tambah Sejarah Yayasan')
+
+@section('content')
+    <div class="bg-white rounded-xl shadow-md p-6">
+        <h1 class="text-2xl font-bold mb-6">Tambah Sejarah Yayasan</h1>
+        @if ($errors->any())
+            <div class="bg-red-100 text-red-800 p-4 rounded-lg mb-6 flex items-center">
+                <i class="fas fa-exclamation-circle mr-2"></i>
+                <ul class="list-disc pl-5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+        <form action="{{ route('content.sistem.sejarah.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                    <label for="judul" class="block text-sm font-medium text-gray-700 mb-1">Judul Sejarah</label>
+                    <input type="text" name="judul" id="judul" value="{{ old('judul') }}" class="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+                    @error('judul')
+                        <span class="text-red-600 text-sm">{{ $message }}</span>
+                    @enderror
+                </div>
+                <div>
+                    <label for="tanggal" class="block text-sm font-medium text-gray-700 mb-1">Tanggal</label>
+                    <input type="date" name="tanggal" id="tanggal" value="{{ old('tanggal') }}" class="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+                    @error('tanggal')
+                        <span class="text-red-600 text-sm">{{ $message }}</span>
+                    @enderror
+                </div>
+                <div class="sm:col-span-2">
+                    <label for="konten" class="block text-sm font-medium text-gray-700 mb-1">Konten Sejarah</label>
+                    <textarea name="deskripsi" id="konten" rows="6" class="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>{{ old('konten') }}</textarea>
+                    @error('konten')
+                        <span class="text-red-600 text-sm">{{ $message }}</span>
+                    @enderror
+                </div>
+                <div>
+                    <label for="gambar" class="block text-sm font-medium text-gray-700 mb-1">Gambar Sejarah</label>
+                    <input type="file" name="gambar" id="gambar" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" accept="image/*">
+                    @error('gambar')
+                        <span class="text-red-600 text-sm">{{ $message }}</span>
+                    @enderror
+                </div>
+                <div>
+                    <label for="urutan" class="block text-sm font-medium text-gray-700 mb-1">Urutan</label>
+                    <input type="number" name="urutan" id="urutan" value="{{ old('urutan', 0) }}" class="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+                    @error('urutan')
+                        <span class="text-red-600 text-sm">{{ $message }}</span>
+                    @enderror
+                </div>
+            </div>
+            <div class="mt-6">
+                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    <i class="fas fa-save mr-2"></i> Simpan
+                </button>
+                <a href="{{ route('content.sistem') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Batal
+                </a>
+            </div>
+        </form>
+    </div>
+@endsection
+
+@push('styles')
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+@endpush
